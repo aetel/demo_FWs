@@ -1,0 +1,14 @@
+build/
+third_party/
+# uVision
+**/Objects/
+**/Listings/
+**/DebugConfig/
+*.uvoptx
+*.bak
+*.crf
+*.d
+*.o
+*.lnp
+*.htm
+*.build_log.htm
