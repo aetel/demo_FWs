@@ -1,0 +1,71 @@
+{
+	"format": "aetel-emu",
+	"version": 1,
+	"name": "NUCLEO-L432KC (motion-demo)",
+	"mcu": "stm32l432kc",
+	"firmware": "prebuilt/motion-demo-l432.axf",
+	"parts": [
+		{
+			"id": "adxl345",
+			"type": "adxl345",
+			"bus": "i2c1",
+			"addr": "0x53",
+			"x": 0,
+			"y": 0,
+			"z": 1,
+			"pins": {
+				"SCL": "PB6",
+				"SDA": "PB7"
+			}
+		},
+		{
+			"id": "oled",
+			"type": "ssd1306",
+			"bus": "i2c1",
+			"addr": "0x3c",
+			"pins": {
+				"SCL": "PB6",
+				"SDA": "PB7"
+			}
+		},
+		{
+			"id": "bh1750",
+			"type": "bh1750",
+			"bus": "i2c1",
+			"addr": "0x23",
+			"value": 300,
+			"pins": {
+				"SCL": "PB6",
+				"SDA": "PB7"
+			}
+		},
+		{
+			"id": "rgb",
+			"type": "rgb_led",
+			"active": "high",
+			"pins": {
+				"R": "PB0",
+				"G": "PB1",
+				"B": "PA0"
+			}
+		}
+	],
+	"layout": {
+		"w": {
+			"oled": 12,
+			"adxl345": 6,
+			"bh1750": 6,
+			"rgb": 6,
+			"console-2": 12
+		},
+		"order": [
+			"oled",
+			"adxl345",
+			"bh1750",
+			"rgb",
+			"console-2"
+		]
+	},
+	"probes": [],
+	"macros": []
+}

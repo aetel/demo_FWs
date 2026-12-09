@@ -1,0 +1,97 @@
+{
+	"format": "aetel-emu",
+	"version": 1,
+	"name": "NUCLEO-F429ZI (analog-demo)",
+	"mcu": "stm32f429zi",
+	"firmware": "prebuilt/analog-demo-f429.axf",
+	"parts": [
+		{
+			"id": "pot",
+			"type": "potentiometer",
+			"value": 1.65,
+			"pins": {
+				"OUT": "PA3"
+			}
+		},
+		{
+			"id": "ldr",
+			"type": "ldr",
+			"value": 300,
+			"pins": {
+				"OUT": "PC0"
+			}
+		},
+		{
+			"id": "seg",
+			"type": "sevenseg",
+			"digits": 2,
+			"common": "cathode",
+			"drive": "npn_high",
+			"pins": {
+				"A": "PG0",
+				"B": "PG1",
+				"C": "PG2",
+				"D": "PG3",
+				"E": "PG4",
+				"F": "PG5",
+				"G": "PG6",
+				"DP": "PG7",
+				"DIG1": "PG8",
+				"DIG2": "PG9"
+			}
+		},
+		{
+			"id": "enc",
+			"type": "encoder",
+			"active": "low",
+			"pins": {
+				"A": "PE9",
+				"B": "PE11",
+				"SW": "PE13"
+			}
+		},
+		{
+			"id": "rgb",
+			"type": "rgb_led",
+			"active": "high",
+			"pins": {
+				"R": "PD13",
+				"G": "PD12",
+				"B": "PD11"
+			}
+		}
+	],
+	"layout": {
+		"w": {
+			"pot": 6,
+			"ldr": 6,
+			"seg": 6,
+			"enc": 6,
+			"rgb": 6,
+			"console-2": 12,
+			"probe-2": 12
+		},
+		"order": [
+			"pot",
+			"ldr",
+			"seg",
+			"enc",
+			"rgb",
+			"console-2",
+			"probe-2"
+		]
+	},
+	"probes": [
+		{
+			"id": "probe-2",
+			"tb": "50000",
+			"ch": [
+				{
+					"pin": "PB0",
+					"color": "green"
+				}
+			]
+		}
+	],
+	"macros": []
+}

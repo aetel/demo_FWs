@@ -1,0 +1,71 @@
+{
+	"format": "aetel-emu",
+	"version": 1,
+	"name": "NUCLEO-F429ZI (motion-demo)",
+	"mcu": "stm32f429zi",
+	"firmware": "prebuilt/motion-demo-f429.axf",
+	"parts": [
+		{
+			"id": "adxl345",
+			"type": "adxl345",
+			"bus": "i2c1",
+			"addr": "0x53",
+			"x": 0,
+			"y": 0,
+			"z": 1,
+			"pins": {
+				"SCL": "PB8",
+				"SDA": "PB9"
+			}
+		},
+		{
+			"id": "oled",
+			"type": "ssd1306",
+			"bus": "i2c1",
+			"addr": "0x3c",
+			"pins": {
+				"SCL": "PB8",
+				"SDA": "PB9"
+			}
+		},
+		{
+			"id": "bh1750",
+			"type": "bh1750",
+			"bus": "i2c1",
+			"addr": "0x23",
+			"value": 300,
+			"pins": {
+				"SCL": "PB8",
+				"SDA": "PB9"
+			}
+		},
+		{
+			"id": "rgb",
+			"type": "rgb_led",
+			"active": "high",
+			"pins": {
+				"R": "PD13",
+				"G": "PD12",
+				"B": "PD11"
+			}
+		}
+	],
+	"layout": {
+		"w": {
+			"oled": 12,
+			"adxl345": 6,
+			"bh1750": 6,
+			"rgb": 6,
+			"console-2": 12
+		},
+		"order": [
+			"oled",
+			"adxl345",
+			"bh1750",
+			"rgb",
+			"console-2"
+		]
+	},
+	"probes": [],
+	"macros": []
+}

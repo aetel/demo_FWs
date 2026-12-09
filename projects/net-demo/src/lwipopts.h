@@ -1,0 +1,94 @@
+#ifndef LWIPOPTS_H
+#define LWIPOPTS_H
+
+#include "config.h"
+
+#define NO_SYS				1
+#define LWIP_TIMERS			1
+#define SYS_LIGHTWEIGHT_PROT		0
+#define LWIP_SOCKET			0
+#define LWIP_NETCONN			0
+#define LWIP_NETIF_API			0
+
+#define MEM_ALIGNMENT			4
+#define MEM_SIZE			(28 * 1024)
+#define MEMP_NUM_PBUF			16
+#define MEMP_NUM_UDP_PCB		6
+#define MEMP_NUM_TCP_PCB		12
+#define MEMP_NUM_TCP_PCB_LISTEN		4
+#define MEMP_NUM_TCP_SEG		32
+#define MEMP_NUM_SYS_TIMEOUT		20
+#define PBUF_POOL_SIZE			16
+#define PBUF_POOL_BUFSIZE		LWIP_MEM_ALIGN_SIZE(TCP_MSS + 40 + PBUF_LINK_ENCAPSULATION_HLEN + PBUF_LINK_HLEN)
+
+#define LWIP_ARP			1
+#define ARP_QUEUEING			1
+#define MEMP_NUM_ARP_QUEUE		10
+#define LWIP_ETHERNET			1
+#define LWIP_ICMP			1
+#define LWIP_RAW			0
+#define LWIP_UDP			1
+#define LWIP_TCP			1
+#define LWIP_DHCP			1
+#define LWIP_DNS			1
+#define LWIP_AUTOIP			0
+#define LWIP_IGMP			0
+#define LWIP_IPV6			0
+#define LWIP_ALTCP			1
+#define LWIP_ALTCP_TLS			0
+#define LWIP_NETIF_HOSTNAME		1
+#define LWIP_NETIF_STATUS_CALLBACK	1
+#define LWIP_NETIF_LINK_CALLBACK	1
+#define LWIP_DHCP_DOES_ACD_CHECK	0
+#define LWIP_STATS			0
+
+#define TCP_MSS				1460
+#define TCP_WND				(4 * TCP_MSS)
+#define TCP_SND_BUF			(4 * TCP_MSS)
+#define TCP_SND_QUEUELEN		((4 * TCP_SND_BUF) / TCP_MSS)
+#define TCP_LISTEN_BACKLOG		1
+
+/* The MAC inserts and checks the checksums */
+#define CHECKSUM_GEN_IP			0
+#define CHECKSUM_GEN_UDP		0
+#define CHECKSUM_GEN_TCP		0
+#define CHECKSUM_GEN_ICMP		0
+#define CHECKSUM_CHECK_IP		0
+#define CHECKSUM_CHECK_UDP		0
+#define CHECKSUM_CHECK_TCP		0
+#define CHECKSUM_CHECK_ICMP		0
+
+#define LWIP_HTTPD_CGI			1
+#define LWIP_HTTPD_SSI			1
+#define LWIP_HTTPD_SSI_INCLUDE_TAG	0
+#define LWIP_HTTPD_MAX_TAG_NAME_LEN	8
+#define LWIP_HTTPD_MAX_TAG_INSERT_LEN	1400
+#define LWIP_HTTPD_SUPPORT_POST		1
+#define LWIP_HTTPD_POST_MANUAL_WND	0
+#define LWIP_HTTPD_CUSTOM_FILES		1
+#define LWIP_HTTPD_DYNAMIC_FILE_READ	1
+#define LWIP_HTTPD_DYNAMIC_HEADERS	1
+#define LWIP_HTTPD_SUPPORT_V09		0
+#define LWIP_HTTPD_SUPPORT_11_KEEPALIVE	0
+#define HTTPD_USE_CUSTOM_FSDATA		1
+#define HTTPD_FSDATA_FILE		"nofsdata.h"
+#define HTTPD_MAX_RETRIES		8
+
+#define LWIP_HTTPC			1
+#define HTTP_CLIENT_AGENT		"nucleo-net-demo"
+
+#define LWIP_SNTP			1
+#define SNTP_SERVER_DNS			1
+#define SNTP_MAX_SERVERS		2
+#define SNTP_UPDATE_DELAY		600000
+#define SNTP_SET_SYSTEM_TIME(sec)	rtc_set_epoch(sec)
+#define SNTP_CHECK_RESPONSE		1
+#define SNTP_STARTUP_DELAY		0
+
+#define MQTT_OUTPUT_RINGBUF_SIZE	512
+#define MQTT_VAR_HEADER_BUFFER_LEN	160
+#define MQTT_REQ_MAX_IN_FLIGHT		4
+
+void rtc_set_epoch(unsigned long sec);
+
+#endif

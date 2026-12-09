@@ -1,0 +1,111 @@
+{
+	"format": "aetel-emu",
+	"version": 1,
+	"name": "NUCLEO-F429ZI (display-demo)",
+	"mcu": "stm32f429zi",
+	"firmware": "prebuilt/display-demo-f429.axf",
+	"parts": [
+		{
+			"id": "lcd",
+			"type": "st7565r",
+			"bus": "spi1",
+			"pins": {
+				"SCK": "PA5",
+				"MOSI": "PA7",
+				"CS": "PD14",
+				"A0": "PF13",
+				"RST": "PA6"
+			}
+		},
+		{
+			"id": "oled-i2c",
+			"type": "ssd1306",
+			"bus": "i2c1",
+			"addr": "0x3c",
+			"pins": {
+				"SCL": "PB8",
+				"SDA": "PB9"
+			}
+		},
+		{
+			"id": "oled-spi",
+			"type": "ssd1306",
+			"bus": "spi1",
+			"pins": {
+				"SCK": "PA5",
+				"MOSI": "PA7",
+				"CS": "PD15",
+				"DC": "PF12",
+				"RST": "PF14"
+			}
+		},
+		{
+			"id": "tft",
+			"type": "st7735",
+			"bus": "spi1",
+			"pins": {
+				"SCK": "PA5",
+				"MOSI": "PA7",
+				"CS": "PE0",
+				"DC": "PF15",
+				"RST": "PE3"
+			}
+		},
+		{
+			"id": "lcd12864",
+			"type": "st7920",
+			"bus": "spi4",
+			"pins": {
+				"SCK": "PE2",
+				"MOSI": "PE6",
+				"CS": "PE4",
+				"RST": "PE5"
+			}
+		},
+		{
+			"id": "enc",
+			"type": "encoder",
+			"active": "low",
+			"pins": {
+				"A": "PE9",
+				"B": "PE11",
+				"SW": "PE13"
+			}
+		}
+	],
+	"layout": {
+		"w": {
+			"lcd": 12,
+			"oled-i2c": 12,
+			"oled-spi": 12,
+			"tft": 12,
+			"lcd12864": 12,
+			"enc": 6,
+			"console-2": 12,
+			"probe-2": 12
+		},
+		"order": [
+			"lcd",
+			"oled-i2c",
+			"oled-spi",
+			"tft",
+			"lcd12864",
+			"enc",
+			"console-2",
+			"probe-2"
+		]
+	},
+	"probes": [
+		{
+			"id": "probe-2",
+			"tb": "50000",
+			"ch": [
+				{
+					"pin": "PB0",
+					"color": "green"
+				}
+			]
+		}
+	],
+	"macros": []
+}

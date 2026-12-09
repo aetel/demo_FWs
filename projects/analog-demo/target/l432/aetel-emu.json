@@ -1,0 +1,97 @@
+{
+	"format": "aetel-emu",
+	"version": 1,
+	"name": "NUCLEO-L432KC (analog-demo)",
+	"mcu": "stm32l432kc",
+	"firmware": "prebuilt/analog-demo-l432.axf",
+	"parts": [
+		{
+			"id": "pot",
+			"type": "potentiometer",
+			"value": 1.65,
+			"pins": {
+				"OUT": "PA0"
+			}
+		},
+		{
+			"id": "ldr",
+			"type": "ldr",
+			"value": 300,
+			"pins": {
+				"OUT": "PA1"
+			}
+		},
+		{
+			"id": "seg",
+			"type": "sevenseg",
+			"digits": 2,
+			"common": "cathode",
+			"drive": "npn_high",
+			"pins": {
+				"A": "PB0",
+				"B": "PB1",
+				"C": "PA8",
+				"D": "PA9",
+				"E": "PA10",
+				"F": "PA11",
+				"G": "PA12",
+				"DP": "PB4",
+				"DIG1": "PB5",
+				"DIG2": "PC14"
+			}
+		},
+		{
+			"id": "enc",
+			"type": "encoder",
+			"active": "low",
+			"pins": {
+				"A": "PA3",
+				"B": "PA4",
+				"SW": "PA5"
+			}
+		},
+		{
+			"id": "rgb",
+			"type": "rgb_led",
+			"active": "high",
+			"pins": {
+				"R": "PC15",
+				"G": "PA6",
+				"B": "PA7"
+			}
+		}
+	],
+	"layout": {
+		"w": {
+			"pot": 6,
+			"ldr": 6,
+			"seg": 6,
+			"enc": 6,
+			"rgb": 6,
+			"console-2": 12,
+			"probe-2": 12
+		},
+		"order": [
+			"pot",
+			"ldr",
+			"seg",
+			"enc",
+			"rgb",
+			"console-2",
+			"probe-2"
+		]
+	},
+	"probes": [
+		{
+			"id": "probe-2",
+			"tb": "50000",
+			"ch": [
+				{
+					"pin": "PB3",
+					"color": "green"
+				}
+			]
+		}
+	],
+	"macros": []
+}

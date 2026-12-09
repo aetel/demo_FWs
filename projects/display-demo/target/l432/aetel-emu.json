@@ -1,0 +1,111 @@
+{
+	"format": "aetel-emu",
+	"version": 1,
+	"name": "NUCLEO-L432KC (display-demo)",
+	"mcu": "stm32l432kc",
+	"firmware": "prebuilt/display-demo-l432.axf",
+	"parts": [
+		{
+			"id": "lcd",
+			"type": "st7565r",
+			"bus": "spi1",
+			"pins": {
+				"SCK": "PA5",
+				"MOSI": "PA7",
+				"CS": "PA4",
+				"A0": "PA8",
+				"RST": "PA9"
+			}
+		},
+		{
+			"id": "oled-i2c",
+			"type": "ssd1306",
+			"bus": "i2c1",
+			"addr": "0x3c",
+			"pins": {
+				"SCL": "PB6",
+				"SDA": "PB7"
+			}
+		},
+		{
+			"id": "oled-spi",
+			"type": "ssd1306",
+			"bus": "spi1",
+			"pins": {
+				"SCK": "PA5",
+				"MOSI": "PA7",
+				"CS": "PA10",
+				"DC": "PA11",
+				"RST": "PA12"
+			}
+		},
+		{
+			"id": "tft",
+			"type": "st7735",
+			"bus": "spi1",
+			"pins": {
+				"SCK": "PA5",
+				"MOSI": "PA7",
+				"CS": "PB0",
+				"DC": "PB1",
+				"RST": "PB4"
+			}
+		},
+		{
+			"id": "lcd12864",
+			"type": "st7920",
+			"bus": "spi1",
+			"pins": {
+				"SCK": "PA5",
+				"MOSI": "PA7",
+				"CS": "PB5",
+				"RST": "PC14"
+			}
+		},
+		{
+			"id": "enc",
+			"type": "encoder",
+			"active": "low",
+			"pins": {
+				"A": "PA0",
+				"B": "PA1",
+				"SW": "PA3"
+			}
+		}
+	],
+	"layout": {
+		"w": {
+			"lcd": 12,
+			"oled-i2c": 12,
+			"oled-spi": 12,
+			"tft": 12,
+			"lcd12864": 12,
+			"enc": 6,
+			"console-2": 12,
+			"probe-2": 12
+		},
+		"order": [
+			"lcd",
+			"oled-i2c",
+			"oled-spi",
+			"tft",
+			"lcd12864",
+			"enc",
+			"console-2",
+			"probe-2"
+		]
+	},
+	"probes": [
+		{
+			"id": "probe-2",
+			"tb": "50000",
+			"ch": [
+				{
+					"pin": "PB3",
+					"color": "green"
+				}
+			]
+		}
+	],
+	"macros": []
+}

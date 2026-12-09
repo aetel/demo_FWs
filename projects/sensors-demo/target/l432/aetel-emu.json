@@ -1,0 +1,210 @@
+{
+	"format": "aetel-emu",
+	"version": 1,
+	"name": "NUCLEO-L432KC (sensors-demo)",
+	"mcu": "stm32l432kc",
+	"firmware": "prebuilt/sensors-demo-l432.axf",
+	"parts": [
+		{
+			"id": "lcd",
+			"type": "st7565r",
+			"bus": "spi1",
+			"pins": {
+				"SCK": "PA5",
+				"MOSI": "PA7",
+				"CS": "PA4",
+				"A0": "PA8",
+				"RST": "PA11"
+			}
+		},
+		{
+			"id": "rgb",
+			"type": "rgb_led",
+			"active": "high",
+			"pins": {
+				"R": "PC14",
+				"G": "PC15",
+				"B": "PA9"
+			}
+		},
+		{
+			"id": "joy",
+			"type": "joystick",
+			"active": "high",
+			"pins": {
+				"UP": "PA1",
+				"DOWN": "PA3",
+				"LEFT": "PA10",
+				"RIGHT": "PB4",
+				"CENTER": "PB5"
+			}
+		},
+		{
+			"id": "lm75b",
+			"type": "lm75b",
+			"bus": "i2c1",
+			"addr": "0x48",
+			"value": 25,
+			"pins": {
+				"SCL": "PB6",
+				"SDA": "PB7"
+			}
+		},
+		{
+			"id": "ina226",
+			"type": "ina226",
+			"bus": "i2c1",
+			"addr": "0x40",
+			"bus_v": 5,
+			"current_ma": 100,
+			"shunt_mohm": 100,
+			"pins": {
+				"SCL": "PB6",
+				"SDA": "PB7"
+			}
+		},
+		{
+			"id": "oled",
+			"type": "ssd1306",
+			"bus": "i2c1",
+			"addr": "0x3c",
+			"pins": {
+				"SCL": "PB6",
+				"SDA": "PB7"
+			}
+		},
+		{
+			"id": "bh1750",
+			"type": "bh1750",
+			"bus": "i2c1",
+			"addr": "0x23",
+			"value": 300,
+			"pins": {
+				"SCL": "PB6",
+				"SDA": "PB7"
+			}
+		},
+		{
+			"id": "htu31d",
+			"type": "htu31d",
+			"bus": "i2c1",
+			"addr": "0x41",
+			"value": 25,
+			"rh": 50,
+			"pins": {
+				"SCL": "PB6",
+				"SDA": "PB7"
+			}
+		},
+		{
+			"id": "ms5607",
+			"type": "ms5607",
+			"bus": "i2c1",
+			"addr": "0x76",
+			"value": 20,
+			"pressure": 1013.25,
+			"pins": {
+				"SCL": "PB6",
+				"SDA": "PB7"
+			}
+		},
+		{
+			"id": "ltc2959",
+			"type": "ltc2959",
+			"bus": "i2c1",
+			"addr": "0x63",
+			"bus_v": 12,
+			"current_ma": 500,
+			"temp": 25,
+			"shunt_mohm": 50,
+			"pins": {
+				"SCL": "PB6",
+				"SDA": "PB7"
+			}
+		},
+		{
+			"id": "adxl345",
+			"type": "adxl345",
+			"bus": "i2c1",
+			"addr": "0x53",
+			"x": 0,
+			"y": 0,
+			"z": 1,
+			"pins": {
+				"SCL": "PB6",
+				"SDA": "PB7"
+			}
+		},
+		{
+			"id": "ms1s1",
+			"type": "ms1s1",
+			"bus": "spi1",
+			"psi": 50,
+			"value": 25,
+			"pins": {
+				"SCK": "PA5",
+				"MISO": "PA6",
+				"CS": "PA12"
+			}
+		},
+		{
+			"id": "enc",
+			"type": "encoder",
+			"active": "low",
+			"pins": {
+				"A": "PB0",
+				"B": "PB1",
+				"SW": "PA0"
+			}
+		}
+	],
+	"layout": {
+		"w": {
+			"lcd": 12,
+			"oled": 12,
+			"joy": 6,
+			"enc": 6,
+			"ina226": 6,
+			"lm75b": 6,
+			"htu31d": 6,
+			"ms5607": 6,
+			"ltc2959": 6,
+			"ms1s1": 6,
+			"bh1750": 6,
+			"adxl345": 6,
+			"rgb": 6,
+			"console-2": 12,
+			"probe-2": 12
+		},
+		"order": [
+			"lcd",
+			"oled",
+			"joy",
+			"enc",
+			"ina226",
+			"lm75b",
+			"htu31d",
+			"ms5607",
+			"ltc2959",
+			"ms1s1",
+			"bh1750",
+			"adxl345",
+			"rgb",
+			"console-2",
+			"probe-2"
+		]
+	},
+	"probes": [
+		{
+			"id": "probe-2",
+			"tb": "50000",
+			"ch": [
+				{
+					"pin": "PB3",
+					"color": "green"
+				}
+			]
+		}
+	],
+	"macros": []
+}

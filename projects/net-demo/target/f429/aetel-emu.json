@@ -1,0 +1,39 @@
+{
+	"$schema": "https://aetel.org/assets/emu/manifest.schema.json",
+	"format": "aetel-emu",
+	"version": 1,
+	"name": "Demo red NUCLEO-F429ZI",
+	"mcu": "stm32f429zi",
+	"firmware": "prebuilt/net-demo-f429.axf",
+	"parts": [
+		{
+			"id": "rgb",
+			"type": "rgb_led",
+			"active": "high",
+			"pins": {
+				"R": "PD13",
+				"G": "PD12",
+				"B": "PD11"
+			}
+		}
+	],
+	"layout": {
+		"w": {
+			"rgb": 6,
+			"probe-2": 12,
+			"console-2": 12
+		},
+		"order": ["rgb", "console-2"]
+	},
+	"probes": [
+		{
+			"id": "probe-2",
+			"tb": "50000",
+			"ch": [
+				{"pin": "PB0", "color": "green"},
+				{"pin": "PB7", "color": "blue"},
+				{"pin": "PB14", "color": "red"}
+			]
+		}
+	]
+}
