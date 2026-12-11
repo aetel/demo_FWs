@@ -1,9 +1,9 @@
 {
 	"format": "aetel-emu",
 	"version": 1,
-	"name": "NUCLEO-F429ZI (motion-demo)",
-	"mcu": "stm32f429zi",
-	"firmware": "prebuilt/motion-demo-f429.axf",
+	"name": "Movimiento · NUCLEO-L432KC",
+	"mcu": "stm32l432kc",
+	"firmware": "prebuilt/motion-demo-l432.axf",
 	"parts": [
 		{
 			"id": "adxl345",
@@ -14,8 +14,8 @@
 			"y": 0,
 			"z": 1,
 			"pins": {
-				"SCL": "PB8",
-				"SDA": "PB9"
+				"SCL": "PB6",
+				"SDA": "PB7"
 			}
 		},
 		{
@@ -24,8 +24,8 @@
 			"bus": "i2c1",
 			"addr": "0x3c",
 			"pins": {
-				"SCL": "PB8",
-				"SDA": "PB9"
+				"SCL": "PB6",
+				"SDA": "PB7"
 			}
 		},
 		{
@@ -35,8 +35,8 @@
 			"addr": "0x23",
 			"value": 300,
 			"pins": {
-				"SCL": "PB8",
-				"SDA": "PB9"
+				"SCL": "PB6",
+				"SDA": "PB7"
 			}
 		},
 		{
@@ -44,9 +44,9 @@
 			"type": "rgb_led",
 			"active": "high",
 			"pins": {
-				"R": "PD13",
-				"G": "PD12",
-				"B": "PD11"
+				"R": "PB0",
+				"G": "PB1",
+				"B": "PA0"
 			}
 		}
 	],

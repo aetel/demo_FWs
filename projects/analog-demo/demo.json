@@ -1,0 +1,10 @@
+{
+	"name": "Analógico y 7 segmentos",
+	"description": "Lee un potenciómetro y una fotorresistencia (LDR) con el ADC, los muestra en un display de 2 dígitos de 7 segmentos multiplexado y cambia de modo con un encoder.",
+	"tags": [
+		"adc",
+		"7 segmentos",
+		"encoder"
+	],
+	"order": 3
+}

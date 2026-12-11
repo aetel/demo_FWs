@@ -1,0 +1,101 @@
+{
+	"$schema": "https://aetel.org/assets/emu/manifest.schema.json",
+	"format": "aetel-emu",
+	"version": 1,
+	"name": "Red: DHCP, web, MQTT, FTP y NTP · NUCLEO-F429ZI",
+	"mcu": "stm32f429zi",
+	"firmware": "prebuilt/net-demo-f429.axf",
+	"parts": [
+		{
+			"id": "rgb",
+			"type": "rgb_led",
+			"active": "high",
+			"pins": {
+				"R": "PD13",
+				"G": "PD12",
+				"B": "PD11"
+			}
+		}
+	],
+	"layout": {
+		"w": {
+			"rgb": 6,
+			"probe-2": 12,
+			"console-2": 12
+		},
+		"order": [
+			"rgb",
+			"console-2"
+		]
+	},
+	"probes": [
+		{
+			"id": "probe-2",
+			"tb": "50000",
+			"ch": [
+				{
+					"pin": "PB0",
+					"color": "green"
+				},
+				{
+					"pin": "PB7",
+					"color": "blue"
+				},
+				{
+					"pin": "PB14",
+					"color": "red"
+				}
+			]
+		}
+	],
+	"network": {
+		"version": 1,
+		"networks": [
+			{
+				"id": "lan0",
+				"type": "switch",
+				"subnet": "192.168.86.0/24",
+				"gateway": {
+					"ip": "192.168.86.1",
+					"dhcp": {
+						"start": "192.168.86.100",
+						"end": "192.168.86.199"
+					},
+					"dns": "static",
+					"ntp": true,
+					"internet": "fetch",
+					"hosts": {
+						"broker.local": "192.168.86.10",
+						"ftp.vnet.local": "192.168.86.11"
+					}
+				}
+			}
+		],
+		"nodes": [
+			{
+				"id": "board1",
+				"type": "nucleo-f429",
+				"network": "lan0",
+				"mac": "auto",
+				"ip": "dhcp"
+			},
+			{
+				"id": "mqtt",
+				"type": "service:mqtt",
+				"network": "lan0",
+				"ip": "192.168.86.10"
+			},
+			{
+				"id": "ftp",
+				"type": "service:ftp",
+				"network": "lan0",
+				"ip": "192.168.86.11",
+				"options": {
+					"files": {
+						"/hello.txt": "Hello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\nHello from the virtual FTP server\n"
+					}
+				}
+			}
+		]
+	}
+}

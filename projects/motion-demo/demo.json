@@ -1,0 +1,10 @@
+{
+	"name": "Movimiento",
+	"description": "Acelerómetro ADXL345 con su valor en una pantalla SSD1306, el sensor de luz BH1750 y un LED RGB que cambia con la inclinación.",
+	"tags": [
+		"i2c",
+		"acelerómetro",
+		"pantallas"
+	],
+	"order": 2
+}

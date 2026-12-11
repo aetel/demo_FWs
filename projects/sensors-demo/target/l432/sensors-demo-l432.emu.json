@@ -1,7 +1,7 @@
 {
 	"format": "aetel-emu",
 	"version": 1,
-	"name": "NUCLEO-L432KC (sensors-demo)",
+	"name": "Sensores I2C y SPI · NUCLEO-L432KC",
 	"mcu": "stm32l432kc",
 	"firmware": "prebuilt/sensors-demo-l432.axf",
 	"parts": [

@@ -1,7 +1,7 @@
 {
 	"format": "aetel-emu",
 	"version": 1,
-	"name": "NUCLEO-F429ZI (sensors-demo)",
+	"name": "Sensores I2C y SPI · NUCLEO-F429ZI",
 	"mcu": "stm32f429zi",
 	"firmware": "prebuilt/sensors-demo-f429.axf",
 	"parts": [

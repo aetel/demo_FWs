@@ -112,7 +112,7 @@ All of it is exercised by the passing run. Listed so the emulator is not changed
 - To T4: DNS for `broker.local` and `ftp.vnet.local`; the gateway's DNS should answer them (or NXDOMAIN quickly) so the
   fallback to the gateway address does not wait for lwIP's timeouts. NTP replies must echo the client's transmit
   timestamp in the originate field (`SNTP_CHECK_RESPONSE 1` accepts any server address).
-- To T7: the manifest `aetel-emu.json` loads the RGB LED and a probe on PB0/PB7/PB14; adjust to the site's schema
+- To T7: the manifest `net-demo-f429.emu.json` loads the RGB LED and a probe on PB0/PB7/PB14; adjust to the site's schema
   if it has changed.
 - To the integrator: run the tests against the final wasm (`node firmware/nucleo-net-demo/test/run.mjs`), and try a
   real board once.

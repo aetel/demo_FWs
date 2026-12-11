@@ -1,5 +1,5 @@
 /* display-demo en NUCLEO-L432KC. Un solo SPI1 compartido por las cuatro pantallas SPI
- * (spi_bus_use cambia velocidad/modo). Debe coincidir con aetel-emu.json de esta carpeta. */
+ * (spi_bus_use cambia velocidad/modo). Debe coincidir con <proyecto>-<target>.emu.json de esta carpeta. */
 #ifndef BOARD_H
 #define BOARD_H
 

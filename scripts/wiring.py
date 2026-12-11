@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
-"""Genera y comprueba projects/<proyecto>/target/<target>/aetel-emu.json a partir de board.h (unica fuente de los pines).
+"""Genera y comprueba la configuracion del emulador de cada demo a partir de board.h (unica fuente de los pines):
 
-  scripts/wiring.py            comprueba que cada JSON coincide con su board.h y que no hay pines repetidos
-  scripts/wiring.py --write    regenera los JSON
+  projects/<proyecto>/target/<target>/<proyecto>-<target>.emu.json   la configuracion de una demo en una placa
+  Manifest.json                                                      el indice: las demos, sus placas y firmwares
+
+El indice lo lee la pagina del emulador (formato aetel-emu-index): sale de projects/<proyecto>/demo.json (nombre,
+descripcion, etiquetas, orden) y de las configuraciones que hay. Los proyectos "externos" (net-demo) llevan su
+configuracion escrita a mano: aqui solo se comprueba que existe y que es de la placa que dice.
+
+  scripts/wiring.py            comprueba que cada JSON coincide con su board.h, que no hay pines repetidos y que el indice esta al dia
+  scripts/wiring.py --write    regenera las configuraciones y el indice
 
 Los tipos de pieza (st7735, adxl345, potentiometer, ldr, sevenseg) estan verificados con el emulador (docs en
 v86/tools/nucleo-site/web/MANIFEST.md): potentiometer.value son voltios (0 a 3,3), ldr.value son lux y sevenseg es un
@@ -138,12 +145,20 @@ WIDTH = {"joy": 6, "lcd": 12, "oled": 12, "oled-i2c": 12, "oled-spi": 12, "tft":
 	 "ms5607": 6, "ltc2959": 6, "ms1s1": 6, "enc": 6, "bh1750": 6, "adxl345": 6, "pot": 6, "ldr": 6, "seg": 6, "probe-2": 12, "console-2": 12}
 
 
+def demo_info(project):
+	return json.load(open(os.path.join(ROOT, "projects", project, "demo.json"), encoding="utf-8"))
+
+
+def manifest_path(project, target):
+	return os.path.join(ROOT, "projects", project, "target", target, "%s-%s.emu.json" % (project, target))
+
+
 def manifest(project, target):
 	defs = parse_header(os.path.join(ROOT, "projects", project, "target", target, "board.h"))
 	parts, probes, order = BUILDERS[project](defs)
 	mcu, board = MCU[target]
 	return {
-		"format": "aetel-emu", "version": 1, "name": "%s (%s)" % (board, project), "mcu": mcu,
+		"format": "aetel-emu", "version": 1, "name": "%s · %s" % (demo_info(project)["name"], board), "mcu": mcu,
 		"firmware": "prebuilt/%s-%s.axf" % (project, target),
 		"parts": parts,
 		"layout": {"w": {k: WIDTH[k] for k in order}, "order": order},
@@ -168,19 +183,61 @@ def conflicts(m):
 	return bad
 
 
+def index():
+	"""The index of the demos: every project with a demo.json, and the boards it has a configuration for."""
+	demos = []
+	for project in sorted(os.listdir(os.path.join(ROOT, "projects"))):
+		info_path = os.path.join(ROOT, "projects", project, "demo.json")
+		if not os.path.isfile(info_path):
+			continue
+		info = demo_info(project)
+		targets = {}
+		for target, (mcu, board) in MCU.items():
+			path = manifest_path(project, target)
+			if not os.path.isfile(path):
+				continue
+			base = "prebuilt/%s-%s" % (project, target)
+			firmware = [base + ".axf"] + ([base + ".hex"] if os.path.isfile(os.path.join(ROOT, base + ".hex")) else [])
+			targets[mcu] = {"manifest": os.path.relpath(path, ROOT).replace(os.sep, "/"), "firmware": firmware}
+		if targets:
+			demos.append((info.get("order", 99), project, {"id": project, "name": info["name"], "description": info["description"], "tags": info.get("tags", []), "targets": targets}))
+	demos.sort(key=lambda d: (d[0], d[1]))
+	return {
+		"format": "aetel-emu-index", "version": 1, "name": "Demos de AETEL",
+		"description": "Firmware de demostracion para el emulador de las NUCLEO: sensores, pantallas, movimiento, analogico y red.",
+		"default": "sensors-demo",
+		"demos": [d[2] for d in demos],
+	}
+
+
+def check_external(project, target):
+	"""A configuration written by hand (net-demo): it exists, it is ours and it is for that board."""
+	path = manifest_path(project, target)
+	try:
+		m = json.load(open(path, encoding="utf-8"))
+	except (OSError, ValueError) as e:
+		print("DESAJUSTE %s/%s: %s" % (project, target, e))
+		return 1
+	if m.get("format") != "aetel-emu" or m.get("mcu") != MCU[target][0]:
+		print("DESAJUSTE %s/%s: no es un manifest aetel-emu de %s" % (project, target, MCU[target][0]))
+		return 1
+	print("ok %s/%s (escrito a mano)" % (project, target))
+	return 0
+
+
 def main():
 	write = "--write" in sys.argv
 	rc = 0
 	for project in BUILDERS:
 		for target in MCU:
-			path = os.path.join(ROOT, "projects", project, "target", target, "aetel-emu.json")
+			path = manifest_path(project, target)
 			m = manifest(project, target)
 			for c in conflicts(m):
 				print("CONFLICTO %s/%s: %s" % (project, target, c))
 				rc = 1
 			if write:
 				with open(path, "w", encoding="utf-8") as f:
-					json.dump(m, f, indent="\t")
+					json.dump(m, f, indent="\t", ensure_ascii=False)
 					f.write("\n")
 				print("escrito", os.path.relpath(path, ROOT))
 			else:
@@ -193,6 +250,28 @@ def main():
 					rc = 1
 				else:
 					print("ok %s/%s" % (project, target))
+	for project in sorted(os.listdir(os.path.join(ROOT, "projects"))):
+		if project not in BUILDERS and os.path.isfile(os.path.join(ROOT, "projects", project, "demo.json")):
+			for target in MCU:
+				if os.path.isfile(manifest_path(project, target)):
+					rc |= check_external(project, target)
+	idx = index()
+	idx_path = os.path.join(ROOT, "Manifest.json")
+	if write:
+		with open(idx_path, "w", encoding="utf-8") as f:
+			json.dump(idx, f, indent="\t", ensure_ascii=False)
+			f.write("\n")
+		print("escrito Manifest.json")
+	else:
+		try:
+			cur = json.load(open(idx_path, encoding="utf-8"))
+		except (OSError, ValueError):
+			cur = None
+		if cur != idx:
+			print("DESAJUSTE Manifest.json: el indice no esta al dia (ejecuta scripts/wiring.py --write)")
+			rc = 1
+		else:
+			print("ok Manifest.json (%d demos)" % len(idx["demos"]))
 	return rc
 
 

@@ -1,4 +1,4 @@
-/* sensors-demo en NUCLEO-F429ZI. Debe coincidir con aetel-emu.json de esta carpeta. */
+/* sensors-demo en NUCLEO-F429ZI. Debe coincidir con <proyecto>-<target>.emu.json de esta carpeta. */
 #ifndef BOARD_H
 #define BOARD_H
 

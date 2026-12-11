@@ -1,0 +1,10 @@
+{
+	"name": "Red: DHCP, web, MQTT, FTP y NTP",
+	"description": "Servidor web con el estado de la placa, cliente MQTT, FTP y HTTP, y hora por NTP, sobre Ethernet con lwIP. Necesita la red virtual de la página (ya viene configurada en el manifest).",
+	"tags": [
+		"ethernet",
+		"red",
+		"lwip"
+	],
+	"order": 4
+}

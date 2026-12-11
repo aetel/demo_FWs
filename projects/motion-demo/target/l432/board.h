@@ -1,4 +1,4 @@
-/* motion-demo en NUCLEO-L432KC. Debe coincidir con aetel-emu.json de esta carpeta. */
+/* motion-demo en NUCLEO-L432KC. Debe coincidir con <proyecto>-<target>.emu.json de esta carpeta. */
 #ifndef BOARD_H
 #define BOARD_H
 

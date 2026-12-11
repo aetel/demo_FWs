@@ -26,7 +26,7 @@ an MQTT 3.1.1 broker, an FTP server (passive), an HTTP server, and a TCP client 
 ## 2. Manual on the site with the virtual network
 
 The page's network UI (`net-ui.js`) and the in-page MQTT broker / FTP service (T6/T7) may not be merged yet. The steps
-name what each needs. Load `build/net-demo.axf` o `prebuilt/net-demo-f429.axf` (manifest `target/f429/aetel-emu.json`) and open the serial console (USART3).
+name what each needs. Load `build/net-demo.axf` o `prebuilt/net-demo-f429.axf` (manifest `target/f429/net-demo-f429.emu.json`) and open the serial console (USART3).
 
 | # | Network | Do | Expect |
 |---|---|---|---|

@@ -15,7 +15,7 @@ platform/f429/ platform/l432/      reloj, linker, hal_conf, platform.mk
 projects/<nombre>/
   src/                             aplicación (igual para todos los targets)
   project.mk                       fuentes y drivers que usa
-  target/<f429|l432>/              board.h (pines), aetel-emu.json, keil/<proyecto>-<target>.uvprojx
+  target/<f429|l432>/              board.h (pines), <proyecto>-<target>.emu.json (configuracion del emulador), keil/<proyecto>-<target>.uvprojx
 tests/host/                        el proyecto real contra una HAL de PC con modelos de los chips
 ```
 
@@ -64,3 +64,13 @@ La primera vez, Project > Manage > Run-Time Environment > OK para que uVision cr
 `make check`: JSON coincide con `board.h` y no hay pines repetidos; sintaxis de `hal_stm32.c`; los cuatro proyectos
 compilan con gcc de PC contra `tests/host` y pasan su escenario (escaneo I2C con CRC de HTU31D y MS5607, INA226,
 LTC2959, MS1S1, multiplexado de 7 segmentos sin fantasmas, burbuja, volcado de las pantallas).
+
+## Configuración del emulador
+
+- `projects/<proyecto>/target/<target>/<proyecto>-<target>.emu.json`: la configuración de una demo en una placa (módulos conectados,
+  pines, disposición, firmware y, en `net-demo`, la red virtual). Se genera de `board.h` con `scripts/wiring.py --write`
+  (`net-demo` se escribe a mano).
+- `projects/<proyecto>/demo.json`: nombre, descripción, etiquetas y orden con que aparece en la página.
+- `Manifest.json` (raíz): el índice que lee la página del emulador (`"format": "aetel-emu-index"`): las demos, para qué
+  placas hay configuración y qué firmwares ofrece cada una (`.axf`, `.hex`). También se genera con `scripts/wiring.py --write`;
+  `scripts/wiring.py` sin opciones comprueba que todo está al día.

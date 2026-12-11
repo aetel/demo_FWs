@@ -1,7 +1,7 @@
 {
 	"format": "aetel-emu",
 	"version": 1,
-	"name": "NUCLEO-F429ZI (display-demo)",
+	"name": "Pantallas · NUCLEO-F429ZI",
 	"mcu": "stm32f429zi",
 	"firmware": "prebuilt/display-demo-f429.axf",
 	"parts": [

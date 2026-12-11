@@ -1,7 +1,7 @@
 {
 	"format": "aetel-emu",
 	"version": 1,
-	"name": "NUCLEO-F429ZI (analog-demo)",
+	"name": "Analógico y 7 segmentos · NUCLEO-F429ZI",
 	"mcu": "stm32f429zi",
 	"firmware": "prebuilt/analog-demo-f429.axf",
 	"parts": [

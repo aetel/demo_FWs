@@ -1,7 +1,7 @@
 {
 	"format": "aetel-emu",
 	"version": 1,
-	"name": "NUCLEO-L432KC (analog-demo)",
+	"name": "Analógico y 7 segmentos · NUCLEO-L432KC",
 	"mcu": "stm32l432kc",
 	"firmware": "prebuilt/analog-demo-l432.axf",
 	"parts": [

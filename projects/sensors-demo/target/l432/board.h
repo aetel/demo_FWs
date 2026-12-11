@@ -1,5 +1,5 @@
 /* sensors-demo en NUCLEO-L432KC (Nucleo-32): todos los pines del conector estan usados.
- * LCD y MS1S1 comparten SPI1 con distinta velocidad/modo (spi_bus_use). Debe coincidir con aetel-emu.json. */
+ * LCD y MS1S1 comparten SPI1 con distinta velocidad/modo (spi_bus_use). Debe coincidir con la configuracion .emu.json de esta carpeta. */
 #ifndef BOARD_H
 #define BOARD_H
 

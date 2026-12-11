@@ -1,0 +1,132 @@
+{
+	"format": "aetel-emu-index",
+	"version": 1,
+	"name": "Demos de AETEL",
+	"description": "Firmware de demostracion para el emulador de las NUCLEO: sensores, pantallas, movimiento, analogico y red.",
+	"default": "sensors-demo",
+	"demos": [
+		{
+			"id": "sensors-demo",
+			"name": "Sensores I2C y SPI",
+			"description": "Escanea el bus I2C y lee un LM75B (temperatura), INA226 (potencia), BH1750 (luz), HTU31D (humedad), MS5607 (presión), LTC2959 (batería) y ADXL345 (acelerómetro), más el sensor de presión MS1S1 por SPI. Los valores salen por la consola serie.",
+			"tags": [
+				"i2c",
+				"spi",
+				"sensores"
+			],
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "projects/sensors-demo/target/f429/sensors-demo-f429.emu.json",
+					"firmware": [
+						"prebuilt/sensors-demo-f429.axf",
+						"prebuilt/sensors-demo-f429.hex"
+					]
+				},
+				"stm32l432kc": {
+					"manifest": "projects/sensors-demo/target/l432/sensors-demo-l432.emu.json",
+					"firmware": [
+						"prebuilt/sensors-demo-l432.axf",
+						"prebuilt/sensors-demo-l432.hex"
+					]
+				}
+			}
+		},
+		{
+			"id": "display-demo",
+			"name": "Pantallas",
+			"description": "Prueba las cinco pantallas: ST7565R, ST7920 y ST7735 por SPI, y SSD1306 por I2C y por SPI. Muestra un patrón en cada una.",
+			"tags": [
+				"spi",
+				"i2c",
+				"pantallas"
+			],
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "projects/display-demo/target/f429/display-demo-f429.emu.json",
+					"firmware": [
+						"prebuilt/display-demo-f429.axf",
+						"prebuilt/display-demo-f429.hex"
+					]
+				},
+				"stm32l432kc": {
+					"manifest": "projects/display-demo/target/l432/display-demo-l432.emu.json",
+					"firmware": [
+						"prebuilt/display-demo-l432.axf",
+						"prebuilt/display-demo-l432.hex"
+					]
+				}
+			}
+		},
+		{
+			"id": "motion-demo",
+			"name": "Movimiento",
+			"description": "Acelerómetro ADXL345 con su valor en una pantalla SSD1306, el sensor de luz BH1750 y un LED RGB que cambia con la inclinación.",
+			"tags": [
+				"i2c",
+				"acelerómetro",
+				"pantallas"
+			],
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "projects/motion-demo/target/f429/motion-demo-f429.emu.json",
+					"firmware": [
+						"prebuilt/motion-demo-f429.axf",
+						"prebuilt/motion-demo-f429.hex"
+					]
+				},
+				"stm32l432kc": {
+					"manifest": "projects/motion-demo/target/l432/motion-demo-l432.emu.json",
+					"firmware": [
+						"prebuilt/motion-demo-l432.axf",
+						"prebuilt/motion-demo-l432.hex"
+					]
+				}
+			}
+		},
+		{
+			"id": "analog-demo",
+			"name": "Analógico y 7 segmentos",
+			"description": "Lee un potenciómetro y una fotorresistencia (LDR) con el ADC, los muestra en un display de 2 dígitos de 7 segmentos multiplexado y cambia de modo con un encoder.",
+			"tags": [
+				"adc",
+				"7 segmentos",
+				"encoder"
+			],
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "projects/analog-demo/target/f429/analog-demo-f429.emu.json",
+					"firmware": [
+						"prebuilt/analog-demo-f429.axf",
+						"prebuilt/analog-demo-f429.hex"
+					]
+				},
+				"stm32l432kc": {
+					"manifest": "projects/analog-demo/target/l432/analog-demo-l432.emu.json",
+					"firmware": [
+						"prebuilt/analog-demo-l432.axf",
+						"prebuilt/analog-demo-l432.hex"
+					]
+				}
+			}
+		},
+		{
+			"id": "net-demo",
+			"name": "Red: DHCP, web, MQTT, FTP y NTP",
+			"description": "Servidor web con el estado de la placa, cliente MQTT, FTP y HTTP, y hora por NTP, sobre Ethernet con lwIP. Necesita la red virtual de la página (ya viene configurada en el manifest).",
+			"tags": [
+				"ethernet",
+				"red",
+				"lwip"
+			],
+			"targets": {
+				"stm32f429zi": {
+					"manifest": "projects/net-demo/target/f429/net-demo-f429.emu.json",
+					"firmware": [
+						"prebuilt/net-demo-f429.axf",
+						"prebuilt/net-demo-f429.hex"
+					]
+				}
+			}
+		}
+	]
+}

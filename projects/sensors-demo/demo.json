@@ -1,0 +1,10 @@
+{
+	"name": "Sensores I2C y SPI",
+	"description": "Escanea el bus I2C y lee un LM75B (temperatura), INA226 (potencia), BH1750 (luz), HTU31D (humedad), MS5607 (presión), LTC2959 (batería) y ADXL345 (acelerómetro), más el sensor de presión MS1S1 por SPI. Los valores salen por la consola serie.",
+	"tags": [
+		"i2c",
+		"spi",
+		"sensores"
+	],
+	"order": 0
+}

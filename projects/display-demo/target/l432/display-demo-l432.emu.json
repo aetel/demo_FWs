@@ -1,7 +1,7 @@
 {
 	"format": "aetel-emu",
 	"version": 1,
-	"name": "NUCLEO-L432KC (display-demo)",
+	"name": "Pantallas · NUCLEO-L432KC",
 	"mcu": "stm32l432kc",
 	"firmware": "prebuilt/display-demo-l432.axf",
 	"parts": [

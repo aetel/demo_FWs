@@ -1,0 +1,10 @@
+{
+	"name": "Pantallas",
+	"description": "Prueba las cinco pantallas: ST7565R, ST7920 y ST7735 por SPI, y SSD1306 por I2C y por SPI. Muestra un patrón en cada una.",
+	"tags": [
+		"spi",
+		"i2c",
+		"pantallas"
+	],
+	"order": 1
+}
